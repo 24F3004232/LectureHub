@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- PRIMARY SEO -->
+  <title>LECFLOW – IITM BS Lecture Tracker: Live Sessions, Recordings & Notes</title>
+  <meta name="description" content="Track IITM BS lectures from public course calendars: join live sessions, open recordings, and take Markdown notes with math support — free, in one clean dashboard." />
+  <meta name="keywords" content="IIT Madras BS, lecture tracker, course calendar, live sessions, recordings, student notes, IITM BS Data Science" />
+  <meta name="author" content="LECFLOW" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://lecflow.space/" />
+
+  <!-- GOOGLE SEARCH CONSOLE VERIFICATION -->
+  <meta name="google-site-verification" content="PASTE_YOUR_VERIFICATION_CODE_HERE" />
+
+  <!-- THEME / COLOR -->
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)" />
+
+  <!-- FAVICON -->
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/light_title.png') }}" />
+
+  <!-- OPEN GRAPH -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LECFLOW" />
+  <meta property="og:title" content="LECFLOW – IITM BS Lecture Tracker" />
+  <meta property="og:description" content="Join live sessions, open recordings, and take Markdown notes with math support — synced from your public course calendar." />
+  <meta property="og:url" content="https://lecflow.space/" />
+  <meta property="og:image" content="https://lecflow.space/static/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_IN" />
+
+  <!-- TWITTER / X CARD -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LECFLOW – IITM BS Lecture Tracker" />
+  <meta name="twitter:description" content="Live sessions, recordings & Markdown notes — synced from your public course calendar." />
+  <meta name="twitter:image" content="https://lecflow.space/static/og-cover.png" />
+
+  <!-- STRUCTURED DATA -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://lecflow.space/#org",
+        "name": "LECFLOW",
+        "url": "https://lecflow.space/",
+        "logo": "https://lecflow.space/static/og-cover.png"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://lecflow.space/#website",
+        "url": "https://lecflow.space/",
+        "name": "LECFLOW",
+        "publisher": { "@id": "https://lecflow.space/#org" },
+        "inLanguage": "en-IN"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "LECFLOW",
+        "operatingSystem": "Web, Android, iOS",
+        "applicationCategory": "EducationalApplication",
+        "url": "https://lecflow.space/",
+        "description": "Lecture tracker for IIT Madras BS students: syncs public course calendars, surfaces live Meet links and Drive/YouTube recordings, and provides a Markdown notes editor with math support.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "audience": { "@type": "EducationalAudience", "educationalRole": "student" },
+        "featureList": [
+          "Auto-sync lectures from public Google Calendar",
+          "One-click join for live sessions",
+          "Drive and YouTube recording links per lecture",
+          "Markdown notes with KaTeX math and PDF export",
+          "Watched-progress tracking per subject",
+          "Term-wise recording archive",
+          "Mobile-first design with dark mode",
+          "Autosave notes every 1.2 seconds",
+          "Keyboard shortcuts for power users"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is LECFLOW?",
+            "acceptedAnswer": { "@type": "Answer", "text": "LECFLOW is a free lecture tracker for IIT Madras BS students. It syncs your public course calendars and brings live session links, recordings, and personal notes into one dashboard." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to make my personal calendar public?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. LECFLOW only reads the public course calendar link published by IITM for each subject. Your personal Google Calendar is never accessed." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does LECFLOW store the lecture videos?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Videos stay on the institute's Google Drive or YouTube. LECFLOW stores the links per lecture so you can find them instantly, even in later terms." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I take notes while attending a live session?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The notes editor sits next to the video with Markdown formatting, KaTeX math, code highlighting, autosave, and one-click PDF export." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is LECFLOW affiliated with IIT Madras?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. LECFLOW is an independent student-built tool and is not officially affiliated with or endorsed by IIT Madras." }
+          },
+          {
+            "@type": "Question",
+            "name": "How often does LECFLOW sync my calendars?",
+            "acceptedAnswer": { "@type": "Answer", "text": "You can sync manually anytime with one click. The app fetches the latest events from your course calendars on demand." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use LECFLOW on my phone?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. LECFLOW is fully responsive with a mobile-first design. Take notes, watch recordings, and track progress on any device." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my data private?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your notes are private to your account. LECFLOW never shares your data with third parties. All data is stored securely and encrypted." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Apply saved theme BEFORE first paint -->
+  <script>
+    (function () {
+      var KEY = 'lecflow-theme';
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (e) {}
+      var dark = saved
+        ? saved === 'dark'
+        : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #FFFFFF; --surface: #FFFFFF; --surface2: #F4F4F5;
+      --border: #E8E8E4; --border-strong: #D4D4D8;
+      --accent: #68cf1e; --accent-hover: #85E147; --accent-dim: rgba(104,207,30,.14); --on-accent: #101010;
+      --violet: #935AEF; --violet-dim: rgba(147,90,239,.10); --violet-line: #DBC8FB; --violet-ink: #7C3AED;
+      --text: #101010; --text-soft: #4E4E4E; --muted: #9A9A9A;
+      --shadow-1: 0 1px 2px rgba(16,16,16,.05);
+      --shadow-2: 0 10px 30px rgba(16,16,16,.07);
+      --radius: 18px; --radius-sm: 12px;
+      --mono: 'JetBrains Mono', monospace;
+      color-scheme: light;
+    }
+    html[data-theme="dark"] {
+      --bg: #101010; --surface: #161616; --surface2: #1F1F1F;
+      --border: rgba(255,255,255,.10); --border-strong: rgba(255,255,255,.22);
+      --accent: #98EF5A; --accent-dim: rgba(152,239,90,.14); --on-accent: #101010;
+      --violet: #935AEF; --violet-dim: rgba(147,90,239,.16); --violet-line: rgba(147,90,239,.45); --violet-ink: #B794F6;
+      --text: #F4F4F5; --text-soft: #B9B9C0; --muted: #8E8E93;
+      --shadow-1: 0 1px 2px rgba(0,0,0,.4);
+      --shadow-2: 0 10px 30px rgba(0,0,0,.45);
+      color-scheme: dark;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--accent); color: var(--on-accent); }
+    a { color: inherit; text-decoration: none; }
+    section { scroll-margin-top: 84px; }
+
+    .skip-link {
+      position: absolute; left: -999px; top: 10px; z-index: 200;
+      background: var(--surface2); padding: 8px 14px; border-radius: 10px;
+    }
+    .skip-link:focus { left: 10px; }
+
+    /* ── Nav ── */
+    .lp-nav {
+      position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 40px); max-width: 1200px; height: 64px; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 20px 0 24px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-2);
+      transition: all 0.3s ease;
+    }
+    html[data-theme="dark"] .lp-nav { background: rgba(16,16,16,.85); backdrop-filter: blur(14px); }
+    .lp-brand {
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 800; font-size: 17px; letter-spacing: -.5px; text-decoration: none;
+    }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      object-fit: cover; flex-shrink: 0;
+    }
+    html[data-theme="dark"] .logo-light { display: none; }
+    html:not([data-theme="dark"]) .logo-dark { display: none; }
+    .lp-links { display: flex; align-items: center; gap: 6px; }
+    .lp-links a {
+      text-decoration: none; font-size: 14px; font-weight: 500; color: var(--text-soft);
+      padding: 8px 14px; border-radius: 12px; transition: all 0.15s ease;
+    }
+    .lp-links a:hover { color: var(--text); background: var(--surface2); }
+    .lp-cta {
+      background: var(--accent); color: var(--on-accent) !important;
+      font-weight: 600 !important; padding: 10px 20px !important;
+      border-radius: 12px !important;
+    }
+    .lp-cta:hover { background: var(--accent-hover) !important; transform: translateY(-1px); }
+    .theme-toggle {
+      width: 38px; height: 38px; border-radius: 10px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text-soft);
+      display: inline-flex; align-items: center; justify-content: center; margin-right: 6px;
+      transition: all 0.15s ease;
+    }
+    .theme-toggle:hover { border-color: var(--border-strong); }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+    html:not([data-theme="dark"]) .theme-toggle .icon-sun { display: none; }
+    html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+    /* ── Hero ── */
+    .hero {
+      max-width: 1200px; margin: 0 auto;
+      padding: 160px 24px 80px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    }
+    .hero-content h1 {
+      font-size: clamp(36px, 5.5vw, 56px);
+      font-weight: 900; letter-spacing: -1.5px; line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero-content h1 .highlight {
+      background: linear-gradient(135deg, var(--accent), var(--violet));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-content .tagline {
+      font-size: 18px; color: var(--text-soft); max-width: 520px; margin-bottom: 32px;
+      line-height: 1.6;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 28px; border-radius: 14px; border: none; cursor: pointer;
+      font-family: inherit; font-size: 15px; font-weight: 600; text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary { background: var(--accent); color: var(--on-accent); }
+    .btn-primary:hover { background: var(--accent-hover); box-shadow: 0 8px 24px var(--accent-dim); }
+    .btn-ghost { background: var(--surface); color: var(--text-soft); border: 1.5px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--violet-line); color: var(--violet-ink); }
+    .hero-trust {
+      font-size: 13px; color: var(--muted);
+      display: flex; gap: 16px; flex-wrap: wrap;
+    }
+    .hero-trust span { display: flex; align-items: center; gap: 6px; }
+
+    /* Live App Preview */
+    .hero-preview {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 20px; box-shadow: var(--shadow-2);
+      padding: 20px; user-select: none; position: relative;
+      overflow: hidden;
+    }
+    .preview-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .preview-tabs { display: flex; gap: 8px; }
+    .p-tab {
+      font-size: 13px; font-weight: 600; color: var(--muted);
+      border: 1.5px solid var(--border); border-radius: 10px; padding: 7px 14px;
+      transition: all 0.15s ease;
+    }
+    .p-tab.active { border-color: var(--accent); color: var(--text); background: var(--accent-dim); }
+    .preview-sync {
+      font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px;
+    }
+    .sync-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .preview-row {
+      display: flex; align-items: center; gap: 12px;
+      border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; margin-bottom: 10px; background: var(--bg);
+      transition: all 0.15s ease;
+    }
+    .preview-row:hover { border-color: var(--accent); transform: translateX(4px); }
+    .p-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .p-info { flex: 1; }
+    .p-title { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+    .p-meta { font-size: 12px; color: var(--muted); }
+    .p-badge {
+      font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 8px;
+      background: var(--violet-dim); color: var(--violet-ink);
+    }
+    .p-badge.live { background: var(--accent-dim); color: var(--on-accent); }
+
+    /* ── Features ── */
+    .features-section {
+      max-width: 1200px; margin: 0 auto; padding: 80px 24px;
+    }
+    .section-header {
+      text-align: left; margin-bottom: 48px;
+    }
+    .section-label {
+      display: inline-block; font-size: 13px; font-weight: 700;
+      color: var(--violet-ink); background: var(--violet-dim);
+      padding: 6px 14px; border-radius: 8px; margin-bottom: 16px;
+      letter-spacing: 0.3px;
+    }
+    .section-header h2 {
+      font-size: clamp(28px, 4vw, 40px); font-weight: 800;
+      letter-spacing: -1px; margin-bottom: 12px; line-height: 1.2;
+    }
+    .section-header p {
+      font-size: 16px; color: var(--text-soft); max-width: 600px; line-height: 1.6;
+    }
+
+    .feature-showcase {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 32px;
+    }
+    .feature-block {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 20px; padding: 32px; transition: all 0.2s ease;
+    }
+    .feature-block:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .feature-icon-wrap {
+      width: 56px; height: 56px; border-radius: 14px; font-size: 24px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--accent-dim); margin-bottom: 20px;
+    }
+    .feature-block h3 {
+      font-size: 20px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.5px;
+    }
+    .feature-block p {
+      font-size: 14px; color: var(--text-soft); line-height: 1.7;
+    }
+
+    /* ── How It Works ── */
+    .steps-section {
+      max-width: 1200px; margin: 0 auto; padding: 80px 24px;
+    }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px;
+    }
+    .step-card {
+      position: relative; background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 20px; padding: 32px 28px; transition: all 0.2s ease;
+    }
+    .step-card:hover { border-color: var(--violet); transform: translateY(-4px); }
+    .step-num {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--violet-dim); color: var(--violet-ink);
+      font-weight: 800; font-size: 20px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .step-card h3 {
+      font-size: 18px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.3px;
+    }
+    .step-card p {
+      font-size: 14px; color: var(--text-soft); line-height: 1.7;
+    }
+
+    /* ── Testimonials ── */
+    .testimonials-section {
+      max-width: 1200px; margin: 0 auto; padding: 80px 24px;
+    }
+    .testimonial-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 48px;
+    }
+    .testimonial-card {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 20px; padding: 28px; transition: all 0.2s ease;
+    }
+    .testimonial-card:hover { border-color: var(--accent); }
+    .testimonial-text {
+      font-size: 15px; color: var(--text-soft); line-height: 1.7; margin-bottom: 20px;
+      font-style: italic;
+    }
+    .testimonial-author {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .author-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--accent-dim); display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: var(--on-accent); font-size: 16px;
+    }
+    .author-info h4 {
+      font-size: 14px; font-weight: 600; margin-bottom: 2px;
+    }
+    .author-info span {
+      font-size: 12px; color: var(--muted);
+    }
+
+    /* ── Keyboard Shortcuts ── */
+    .shortcuts-section {
+      max-width: 1200px; margin: 0 auto; padding: 80px 24px;
+    }
+    .shortcuts-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 48px;
+    }
+    .shortcut-item {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 18px 20px; transition: all 0.15s ease;
+    }
+    .shortcut-item:hover { border-color: var(--accent); }
+    .shortcut-key {
+      font-family: var(--mono); font-size: 13px; font-weight: 700;
+      background: var(--surface2); padding: 6px 12px; border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .shortcut-desc {
+      font-size: 14px; color: var(--text-soft);
+    }
+
+    /* ── FAQ ── */
+    .faq-section {
+      max-width: 800px; margin: 0 auto; padding: 80px 24px;
+    }
+    .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 48px; }
+    .faq-item {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 16px; overflow: hidden; transition: all 0.15s ease;
+    }
+    .faq-item:hover { border-color: var(--border-strong); }
+    .faq-question {
+      padding: 20px 24px; cursor: pointer; font-weight: 600; font-size: 15px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      user-select: none;
+    }
+    .faq-question::after {
+      content: '+'; font-size: 20px; color: var(--muted); transition: transform 0.2s ease;
+    }
+    .faq-item.open .faq-question::after { transform: rotate(45deg); }
+    .faq-answer {
+      padding: 0 24px; font-size: 14px; color: var(--text-soft); line-height: 1.7;
+      max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 500px; padding: 0 24px 20px;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      max-width: 1200px; margin: 0 auto 80px; padding: 0 24px;
+    }
+    .cta-box {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 24px; padding: 64px 40px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-box::before {
+      content: ''; position: absolute; top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle at 30% 30%, var(--accent-dim), transparent 50%),
+                  radial-gradient(circle at 70% 70%, var(--violet-dim), transparent 50%);
+      opacity: 0.3; pointer-events: none;
+    }
+    .cta-content { position: relative; z-index: 1; }
+    .cta-box h2 {
+      font-size: clamp(28px, 4vw, 36px); font-weight: 800;
+      letter-spacing: -1px; margin-bottom: 16px;
+    }
+    .cta-box p {
+      font-size: 16px; color: var(--text-soft); margin-bottom: 28px;
+      max-width: 500px; margin-left: auto; margin-right: auto;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1.5px solid var(--border); padding: 32px 24px 40px;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 20px; flex-wrap: wrap;
+    }
+    .footer-left {
+      font-size: 13px; color: var(--muted);
+    }
+    .footer-links {
+      display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px;
+    }
+    .footer-links a {
+      color: var(--text-soft); transition: color 0.15s ease;
+    }
+    .footer-links a:hover { color: var(--violet-ink); }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; gap: 48px; padding-top: 120px; }
+      .feature-showcase { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .shortcuts-grid { grid-template-columns: 1fr; }
+      .lp-links a:not(.lp-cta) { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .hero-content h1 { font-size: 32px; }
+      .hero-actions { flex-direction: column; }
+      .btn { width: 100%; }
+      .cta-box { padding: 40px 24px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="lp-nav">
+    <a class="lp-brand" href="/" aria-label="LECFLOW home">
+      <img class="brand-logo logo-light" src="{{ url_for('static', filename='images/light.png') }}" alt="LECFLOW logo" />
+      <img class="brand-logo logo-dark" src="{{ url_for('static', filename='images/dark.png') }}" alt="LECFLOW logo" />
+      LECFLOW
+    </a>
+    <nav class="lp-links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a href="{{ url_for('auth.login') }}">Sign in</a>
+      <a href="{{ url_for('auth.register') }}" class="lp-cta">Get started</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ═══ HERO ═══ -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Every lecture, recording & note — <span class="highlight">in one place.</span></h1>
+        <p class="tagline">
+          LECFLOW brings your TA/Instructor's lectures, recordings, and notes into one organized workspace.
+          Stop jumping between calendars, recordings, and scattered notes. Just open LecFlow and keep learning.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="{{ url_for('auth.register') }}">Get started free</a>
+          <a class="btn btn-ghost" href="{{ url_for('auth.login') }}">Sign in</a>
+        </div>
+        <div class="hero-trust">
+        </div>
+      </div>
+
+      <div class="hero-preview" aria-hidden="true">
+        <div class="preview-header">
+          <div class="preview-tabs">
+            <span class="p-tab active">MLT</span>
+            <span class="p-tab">DBMS</span>
+            <span class="p-tab">PDSA</span>
+          </div>
+          <div class="preview-sync">
+            <span class="sync-dot"></span>
+            Synced 2m ago
+          </div>
+        </div>
+        <div class="preview-row">
+          <span class="p-dot"></span>
+          <div class="p-info">
+            <div class="p-title">Machine Learning Theory - Week 3</div>
+            <div class="p-meta">Today, 4:00 PM · 45 min</div>
+          </div>
+          <span class="p-badge live">🎬 Live</span>
+        </div>
+        <div class="preview-row">
+          <span class="p-dot"></span>
+          <div class="p-info">
+            <div class="p-title">DBMS Normalization - Lecture 7</div>
+            <div class="p-meta">Yesterday · Recording available</div>
+          </div>
+          <span class="p-badge">📹 Watch</span>
+        </div>
+        <div class="preview-row">
+          <span class="p-dot"></span>
+          <div class="p-info">
+            <div class="p-title">PDSA Graph Algorithms</div>
+            <div class="p-meta">3 days ago · Notes attached</div>
+          </div>
+          <span class="p-badge">📝 Notes</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FEATURES ═══ -->
+    <section class="features-section" id="features">
+      <div class="section-header">
+        <span class="section-label">FEATURES</span>
+        <h2>Everything your term needs</h2>
+        <p>Stop juggling calendar links, Drive folders and scattered notes. LECFLOW handles the busywork so you can focus on learning.</p>
+      </div>
+      <div class="feature-showcase">
+        <article class="feature-block">
+          <div class="feature-icon-wrap">📅</div>
+          <h3>Auto calendar sync</h3>
+          <p>Paste the public course calendar once. Every lecture, date, and time stays synced per term. No manual updates, no missed classes.</p>
+        </article>
+        <article class="feature-block">
+          <div class="feature-icon-wrap">📹</div>
+          <h3>Live sessions & recordings</h3>
+          <p>Join live Meet sessions in one tap. Access Drive and YouTube recordings attached after the live sessions. Never hunt for links again.</p>
+        </article>
+        <article class="feature-block">
+          <div class="feature-icon-wrap">📝</div>
+          <h3>Markdown notes + math</h3>
+          <p>Write beside the video with full Markdown support, KaTeX math rendering, code highlighting, autosave, and one-click PDF export.</p>
+        </article>
+        <article class="feature-block">
+          <div class="feature-icon-wrap">✅</div>
+          <h3>Progress tracking</h3>
+          <p>Mark lectures watched and see total / watched / remaining per subject at a glance. Know exactly where you stand in every course.</p>
+        </article>
+      </div>
+      <div class="feature-showcase">
+        <article class="feature-block">
+          <div class="feature-icon-wrap">🗂️</div>
+          <h3>Term-wise archive</h3>
+          <p>Previous Year recorded TA/Instructor sessions are archived per subject per term. Past lectures never get lost.</p>
+        </article>
+        <article class="feature-block">
+          <div class="feature-icon-wrap">💾</div>
+          <h3>Autosave every 1.2s</h3>
+          <p>Your notes are saved automatically as you type. No more lost work from browser crashes or forgotten saves.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ═══ HOW IT WORKS ═══ -->
+    <section class="steps-section" id="how">
+      <div class="section-header">
+        <span class="section-label">SETUP</span>
+        <h2>Get started in under two minutes</h2>
+        <p>Three simple steps between you and an organised term. No technical knowledge required.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-num">1</div>
+          <h3>Create your account</h3>
+          <p>Register with your student email. No credit card, no institute approval needed. Takes 30 seconds.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">2</div>
+          <h3>Paste the calendar link</h3>
+          <p>Pick your subject from the list and paste the public Google Calendar link from the course page. One click to sync.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">3</div>
+          <h3>Track everything</h3>
+          <p>Live classes links, recordings and your notes appear per lecture — synced automatically. Click "Sync All" anytime for instant updates.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ═══ TESTIMONIALS ═══ -->
+    <section class="testimonials-section">
+      <div class="section-header">
+        <span class="section-label">STUDENTS LOVE IT</span>
+        <h2>What students are saying</h2>
+        <p>Real feedback from IITM BS students using LECFLOW every day.</p>
+      </div>
+      <div class="testimonial-grid">
+        <article class="testimonial-card">
+          <p class="testimonial-text">"Finally stopped losing track of recordings. The auto-sync from calendar is a game changer for managing 4 subjects at once."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">A</div>
+            <div class="author-info">
+              <h4>Arjun S.</h4>
+              <span>Term 3 · Data Science</span>
+            </div>
+          </div>
+        </article>
+        <article class="testimonial-card">
+          <p class="testimonial-text">"The Markdown notes with KaTeX support means I can take proper math notes while watching lectures. Export to PDF is perfect for revision."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">P</div>
+            <div class="author-info">
+              <h4>Priya M.</h4>
+              <span>Term 4 · Data Science</span>
+            </div>
+          </div>
+        </article>
+        <article class="testimonial-card">
+          <p class="testimonial-text">"Setup took me 90 seconds. Just pasted my calendar links and everything appeared. No complex configuration, just works."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">R</div>
+            <div class="author-info">
+              <h4>Rahul K.</h4>
+              <span>Term 2 · Data Science</span>
+            </div>
+          </div>
+        </article>
+        <article class="testimonial-card">
+          <p class="testimonial-text">"The term-wise archive saved me. I can still access all my Term 2 recordings while focusing on Term 3 content. Perfect organization."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">S</div>
+            <div class="author-info">
+              <h4>Sneha T.</h4>
+              <span>Term 3 · Data Science</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ═══ KEYBOARD SHORTCUTS ═══ -->
+    <section class="shortcuts-section">
+      <div class="section-header">
+        <span class="section-label">POWER USERS</span>
+        <h2>Keyboard shortcuts for speed</h2>
+        <p>Navigate LECFLOW like a pro with these time-saving shortcuts.</p>
+      </div>
+      <div class="shortcuts-grid">
+        <div class="shortcut-item">
+          <span class="shortcut-key">⌘ + S</span>
+          <span class="shortcut-desc">Save notes</span>
+        </div>
+        <div class="shortcut-item">
+          <span class="shortcut-key">⌘ + N</span>
+          <span class="shortcut-desc">New note</span>
+        </div>
+        <div class="shortcut-item">
+          <span class="shortcut-key">⌘ + /</span>
+          <span class="shortcut-desc">Toggle sidebar</span>
+        </div>
+        <div class="shortcut-item">
+          <span class="shortcut-key">⌘ + K</span>
+          <span class="shortcut-desc">Command palette</span>
+        </div>
+        <div class="shortcut-item">
+          <span class="shortcut-key">⌘ + B</span>
+          <span class="shortcut-desc">Bold text</span>
+        </div>
+        <div class="shortcut-item">
+          <span class="shortcut-key">⌘ + I</span>
+          <span class="shortcut-desc">Italic text</span>
+        </div>
+        <div class="shortcut-item">
+          <span class="shortcut-key">⌘ + E</span>
+          <span class="shortcut-desc">Export to PDF</span>
+        </div>
+        <div class="shortcut-item">
+          <span class="shortcut-key">⌘ + D</span>
+          <span class="shortcut-desc">Dark mode</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FAQ ═══ -->
+    <section class="faq-section" id="faq">
+      <div class="section-header">
+        <span class="section-label">FAQ</span>
+        <h2>Frequently asked questions</h2>
+        <p>Everything you need to know about LECFLOW.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">What is LECFLOW?</div>
+          <div class="faq-answer">
+            LECFLOW is a free TA/Instructor lecture organiser and notes taking app for IIT Madras BS students. It syncs your public course calendars and brings live session links, recordings, and personal notes into one dashboard.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Do I need to make my personal calendar public?</div>
+          <div class="faq-answer">
+            No. LECFLOW only reads the public course calendar link published by IITM for each subject. Your personal Google Calendar is never accessed. You maintain full control over your privacy.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Does LECFLOW store the lecture videos?</div>
+          <div class="faq-answer">
+            No. Videos stay on the institute's Google Drive or YouTube. LECFLOW stores the links per lecture so you can find them instantly, even in later terms.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Can I take notes while attending a live session?</div>
+          <div class="faq-answer">
+            Yes. The notes editor sits next to the video with full Markdown formatting, KaTeX math rendering, code highlighting, autosave every 1.2 seconds, and one-click PDF export.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Is LECFLOW affiliated with IIT Madras?</div>
+          <div class="faq-answer">
+            No. LECFLOW is an independent student-built tool and is not officially affiliated with or endorsed by IIT Madras.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">How often does LECFLOW sync my calendars?</div>
+          <div class="faq-answer">
+            You can sync manually anytime with one click on the "Sync All" button. The app fetches the latest events from your course calendars on demand.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Can I use LECFLOW on my phone?</div>
+          <div class="faq-answer">
+            Yes. LECFLOW is fully responsive with a mobile-first design. The interface adapts to your screen size, making it easy to take notes, watch recordings, and track progress on any device.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Is my data private?</div>
+          <div class="faq-answer">
+            Yes. Your notes are private to your account. LECFLOW never shares your data with third parties. All data is stored securely and encrypted. You own your notes — export them anytime as PDF.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">What happens when a term ends?</div>
+          <div class="faq-answer">
+            LECFLOW includes a term management system that archives recording links per subject per term. When a term ends, you can archive it and start fresh for the next term without losing access to past recordings.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Is LECFLOW really free?</div>
+          <div class="faq-answer">
+            Yes, completely free, no hidden costs, no credit card required. LECFLOW is built to help IITM BS students succeed.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA ═══ -->
+    <section class="cta-section">
+      <div class="cta-box">
+        <div class="cta-content">
+          <h2>Ready for an organised term?</h2>
+          <p>Join LECFLOW today and let it keep track of every lecture, recording, and note. Set up in 2 minutes, stay organised all term.</p>
+          <a class="btn btn-primary" href="{{ url_for('auth.register') }}">Create free account</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-left">© 2026 LECFLOW · An independent student project · Not affiliated with IIT Madras</div>
+      <div class="footer-links">
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="{{ url_for('auth.login') }}">Sign in</a>
+        <a href="{{ url_for('auth.register') }}">Register</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var KEY = 'lecflow-theme';
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      function setTheme(t, save) {
+        root.setAttribute('data-theme', t);
+        if (save) { try { localStorage.setItem(KEY, t); } catch (e) {} }
+        if (btn) btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      }
+      if (btn) {
+        setTheme(root.getAttribute('data-theme') || 'light', false);
+        btn.addEventListener('click', function () {
+          setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+        });
+      }
+
+      // FAQ accordion
+      document.querySelectorAll('.faq-item').forEach(function(item) {
+        item.querySelector('.faq-question').addEventListener('click', function() {
+          var isOpen = item.classList.contains('open');
+          document.querySelectorAll('.faq-item').forEach(function(i) {
+            i.classList.remove('open');
+          });
+          if (!isOpen) {
+            item.classList.add('open');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

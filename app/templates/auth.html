@@ -1,0 +1,163 @@
+<!-- D:\iitm_scheduler\templates\auth.html -->
+{% extends "base.html" %}
+{% block title %}{% if mode == 'login' %}Sign In{% else %}Register{% endif %} – Lecflow{% endblock %}
+
+{% block extra_styles %}
+.auth-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 120px);
+  padding: 20px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 40px 36px;
+  box-shadow: var(--shadow-2);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+}
+
+.auth-logo {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+/* ── Theme-aware auth logo (larger than nav) ── */
+.auth-logo-imgs {
+  margin-bottom: 14px;
+  display: inline-block;
+}
+.auth-logo-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-2);
+  object-fit: cover;
+  transition: box-shadow 0.25s ease, transform 0.2s ease;
+}
+.auth-logo-img:hover {
+  transform: scale(1.03);
+}
+/* Theme-aware swap — same rules as base.html */
+html[data-theme="dark"] .auth-logo-img.logo-light { display: none; }
+html:not([data-theme="dark"]) .auth-logo-img.logo-dark { display: none; }
+
+.auth-logo h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text);
+}
+
+.auth-logo p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.auth-switch a {
+  color: var(--violet-ink);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+
+.auth-switch a:hover {
+  color: var(--violet-hover);
+  text-decoration: underline;
+}
+
+.iitm-badge {
+  display: inline-block;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 4px 14px;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 16px;
+  font-family: var(--mono);
+  letter-spacing: 0.3px;
+}
+
+/* Minor tweaks for auth form spacing */
+.auth-card .form-group {
+  margin-bottom: 18px;
+}
+
+.auth-card .btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 12px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Mobile tweaks */
+@media (max-width: 480px) {
+  .auth-card { padding: 32px 24px; }
+  .auth-logo-img { width: 56px; height: 56px; border-radius: 14px; }
+}
+{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <!-- Theme-aware logo: larger display for the auth page hero -->
+      <div class="auth-logo-imgs">
+        <img class="auth-logo-img logo-light"
+             src="{{ url_for('static', filename='images/light.png') }}"
+             alt="LECFLOW logo" />
+        <img class="auth-logo-img logo-dark"
+             src="{{ url_for('static', filename='images/dark.png') }}"
+             alt="LECFLOW logo" />
+      </div>
+
+      <h1>{% if mode == 'login' %}Welcome back{% else %}Create account{% endif %}</h1>
+      <p>{% if mode == 'login' %}Sign in to your lecture tracker{% else %}Track your IITM live sessions{% endif %}</p>
+    </div>
+
+    <form method="POST">
+      <div class="form-group">
+        <label>Student Email</label>
+        <input type="email" name="email" placeholder="you@student.iitm.ac.in" required autofocus />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="••••••••" required />
+      </div>
+      {% if mode == 'register' %}
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" name="confirm_password" placeholder="••••••••" required />
+      </div>
+      {% endif %}
+      <button type="submit" class="btn btn-primary">
+        {% if mode == 'login' %}Sign In{% else %}Create Account{% endif %}
+      </button>
+    </form>
+
+    <div class="auth-switch">
+      {% if mode == 'login' %}
+        Don't have an account? <a href="{{ url_for('auth.register') }}">Register</a>
+      {% else %}
+        Already have an account? <a href="{{ url_for('auth.login') }}">Sign in</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

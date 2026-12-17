@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>{% block title %}LECFLOW{% endblock %}</title>
+
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/light_title.png') }}" />
+
+  <script>
+    (function () {
+      var KEY = 'lecflow-theme';
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (e) {}
+      var dark = saved
+        ? saved === 'dark'
+        : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #FFFFFF;
+      --surface:      #ffffff;
+      --surface2:     #F4F4F5;
+      --border:       #E8E8E4;
+      --border-strong:#D4D4D8;
+      --border-dim:   #F0F0EE;
+
+      --accent:       #68cf1e;
+      --accent-hover: #85E147;
+      --accent-dim:   rgba(152, 239, 90, 0.14);
+      --on-accent:    #101010;
+
+      --violet:       #935AEF;
+      --violet-hover: #7F41E6;
+      --violet-dim:   rgba(147, 90, 239, 0.10);
+      --violet-line:  #DBC8FB;
+      --violet-ink:   #7C3AED;
+
+      --green:        #15803D;
+      --green-light:  #DCFCE7;
+      --green-border: #BBF7D0;
+      --green-desc:   #F0FDF4;
+      --green-ring:   rgba(34, 197, 94, 0.15);
+
+      --amber:        #B45309;
+      --amber-bg:     #FFFBEB;
+      --amber-border: #FDE68A;
+
+      --red:          #DC2626;
+      --red-bg:       #FEF2F2;
+      --red-border:   #FECACA;
+
+      --text:         #101010;
+      --text-soft:    #4E4E4E;
+      --muted:        #9A9A9A;
+
+      --nav-glass:    rgba(255, 255, 255, 0.82);
+      --nav-border:   rgba(16, 16, 16, 0.08);
+      --shadow-nav:   0 2px 16px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.04);
+      --shadow-1:     0 1px 2px rgba(16, 16, 16, 0.05);
+      --shadow-2:     0 10px 30px rgba(16, 16, 16, 0.07);
+      --ring:         0 0 0 3px rgba(147, 90, 239, 0.22);
+      --note-placeholder: #86EFAC;
+      --brand-chip-bg: #101010;
+      --brand-chip-fg: #98EF5A;
+      --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+
+      --radius:       18px;
+      --radius-sm:    12px;
+      --mono:         'JetBrains Mono', monospace;
+      --nav-h:        54px;
+
+      color-scheme: light;
+    }
+
+    html[data-theme="dark"] {
+      --bg:           #101010;
+      --surface:      #161616;
+      --surface2:     #1F1F1F;
+      --border:       rgba(255, 255, 255, 0.10);
+      --border-strong:rgba(255, 255, 255, 0.22);
+      --border-dim:   rgba(255, 255, 255, 0.06);
+
+      --accent:       #98EF5A;
+      --accent-hover: #85E147;
+      --accent-dim:   rgba(152, 239, 90, 0.14);
+      --on-accent:    #101010;
+
+      --violet:       #935AEF;
+      --violet-hover: #A678F0;
+      --violet-dim:   rgba(147, 90, 239, 0.16);
+      --violet-line:  rgba(147, 90, 239, 0.45);
+      --violet-ink:   #B794F6;
+
+      --green:        #4ADE80;
+      --green-light:  rgba(74, 222, 128, 0.16);
+      --green-border: rgba(74, 222, 128, 0.40);
+      --green-desc:   rgba(74, 222, 128, 0.08);
+      --green-ring:   rgba(74, 222, 128, 0.20);
+
+      --amber:        #FBBF24;
+      --amber-bg:     rgba(251, 191, 36, 0.10);
+      --amber-border: rgba(251, 191, 36, 0.35);
+
+      --red:          #F87171;
+      --red-bg:       rgba(248, 113, 113, 0.10);
+      --red-border:   rgba(248, 113, 113, 0.35);
+
+      --text:         #F4F4F5;
+      --text-soft:    #B9B9C0;
+      --muted:        #8E8E93;
+
+      --nav-glass:    rgba(16, 16, 16, 0.78);
+      --nav-border:   rgba(255, 255, 255, 0.10);
+      --shadow-nav:   0 2px 16px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.40);
+      --shadow-1:     0 1px 2px rgba(0, 0, 0, 0.40);
+      --shadow-2:     0 10px 30px rgba(0, 0, 0, 0.45);
+      --ring:         0 0 0 3px rgba(147, 90, 239, 0.35);
+      --note-placeholder: rgba(74, 222, 128, 0.55);
+      --brand-chip-bg: #98EF5A;
+      --brand-chip-fg: #101010;
+      --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23A1A1AA' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-top: calc(var(--nav-h) + 24px);
+      padding-bottom: 100px; /* Extra space for the floating dock */
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    ::selection { background: var(--accent); color: var(--on-accent); }
+
+    /* ── Nav — floating glass pill ──────── */
+    nav {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 48px);
+      max-width: 1100px;
+      height: var(--nav-h);
+      background: var(--nav-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--nav-border);
+      border-radius: 100px;
+      box-shadow: var(--shadow-nav);
+      padding: 0 10px 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1000;
+      transition: background-color .25s ease, border-color .25s ease;
+    }
+
+    .nav-brand {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-1);
+      transition: box-shadow .25s ease;
+    }
+    html[data-theme="dark"] .logo-light { display: none; }
+    html:not([data-theme="dark"]) .logo-dark { display: none; }
+
+    .nav-brand-label {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .nav-brand-label .top {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
+    .nav-brand-label .sub {
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-links a,
+    .nav-links button {
+      color: var(--text-soft);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 100px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      transition: color .15s, background .15s;
+      font-family: inherit;
+      letter-spacing: 0.1px;
+    }
+
+    .nav-links a:hover,
+    .nav-links button:hover {
+      color: var(--text);
+      background: var(--surface2);
+    }
+
+    .nav-links .nav-cta {
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 600;
+      padding: 7px 18px;
+    }
+    .nav-links .nav-cta:hover {
+      background: var(--accent-hover);
+      color: var(--on-accent);
+      box-shadow: 0 4px 14px var(--accent-dim);
+    }
+
+    .nav-links .nav-icon-btn {
+      padding: 8px !important;
+      border-radius: 50% !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 4px;
+      color: var(--text-soft);
+    }
+    .nav-links .nav-icon-btn:hover {
+      color: var(--red);
+      background: var(--red-bg);
+    }
+    .nav-links .nav-icon-btn svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+      stroke: currentColor;
+    }
+
+    .theme-toggle {
+      width: 34px;
+      height: 34px;
+      padding: 0 !important;
+      margin-right: 6px;
+      border-radius: 50% !important;
+      border: 1px solid var(--border) !important;
+      background: var(--surface) !important;
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color .15s, border-color .15s, background-color .25s;
+    }
+    .theme-toggle:hover {
+      color: var(--text);
+      border-color: var(--border-strong) !important;
+      background: var(--surface2) !important;
+    }
+    .theme-toggle svg { width: 15px; height: 15px; display: block; }
+    html:not([data-theme="dark"]) .theme-toggle .icon-sun  { display: none; }
+    html[data-theme="dark"]       .theme-toggle .icon-moon { display: none; }
+
+    /* ── macOS-style Floating Dock ──────── */
+    .macos-dock {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--nav-glass);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-radius: 24px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 1050;
+      
+      /* Premium floating glass effect */
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-bottom-color: rgba(0, 0, 0, 0.05);
+      box-shadow: 
+        0 12px 40px -8px rgba(0, 0, 0, 0.15),
+        0 4px 12px -4px rgba(0, 0, 0, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        
+      animation: dock-slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    html[data-theme="dark"] .macos-dock {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom-color: rgba(0, 0, 0, 0.4);
+      box-shadow: 
+        0 12px 40px -8px rgba(0, 0, 0, 0.6),
+        0 4px 12px -4px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    @keyframes dock-slide-up {
+      from { 
+        opacity: 0; 
+        transform: translateX(-50%) translateY(30px) scale(0.95); 
+      }
+      to { 
+        opacity: 1; 
+        transform: translateX(-50%) translateY(0) scale(1); 
+      }
+    }
+
+    .dock-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 16px;
+      color: var(--text-soft);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .dock-item:hover {
+      background: var(--surface2);
+      color: var(--text);
+      transform: translateY(-6px) scale(1.08);
+      box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.15);
+    }
+    
+    html[data-theme="dark"] .dock-item:hover {
+      box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.5);
+    }
+
+    .dock-item svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    
+    .dock-item:hover svg {
+      transform: scale(1.1);
+    }
+
+    .dock-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border);
+      margin: 0 6px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+
+    /* ── Container ──────────────────────── */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    /* ── Flash Messages ─────────────────── */
+    .flash-list { list-style: none; margin-bottom: 24px; }
+
+    .flash-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .flash-item::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .flash-success {
+      background: var(--green-desc);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+    }
+    .flash-success::before { background: var(--green); }
+
+    .flash-error {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+    }
+    .flash-error::before { background: var(--red); }
+
+    .flash-warning {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+    }
+    .flash-warning::before { background: var(--amber); }
+
+    /* ── Cards ──────────────────────────── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-1);
+      transition: background-color .25s ease, border-color .25s ease;
+    }
+    .card + .card { margin-top: 14px; }
+
+    /* ── Buttons ────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      transition: background .15s, transform .1s, box-shadow .15s, color .15s, border-color .15s;
+      text-decoration: none;
+      letter-spacing: 0.1px;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(.97); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 4px 16px var(--accent-dim);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: var(--violet-line);
+      color: var(--violet-ink);
+      background: var(--violet-dim);
+    }
+
+    .btn-violet {
+      background: var(--violet);
+      color: #FFFFFF;
+    }
+    .btn-violet:hover {
+      background: var(--violet-hover);
+      box-shadow: 0 4px 16px var(--violet-dim);
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+    .btn-danger:hover {
+      background: var(--red-bg);
+      border-color: var(--red);
+    }
+
+    .btn-sm { padding: 5px 14px; font-size: 12px; }
+    .btn-lg { padding: 12px 28px; font-size: 15px; }
+
+    .watch-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      transition: border-color .15s, background .15s;
+      padding: 0;
+    }
+    .watch-btn:hover {
+      border-color: var(--green);
+    }
+    .watch-btn.done {
+      background: var(--green-light);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
+    .desc-display {
+      background: var(--green-desc);
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 13px;
+      padding: 6px 10px;
+      min-height: 32px;
+      cursor: pointer;
+      transition: border-color .15s, background-color .25s;
+    }
+    .desc-display:hover {
+      border-color: var(--green);
+    }
+    .desc-display.empty::before {
+      content: 'Add notes…';
+      color: var(--note-placeholder);
+      font-style: italic;
+    }
+    .desc-edit textarea {
+      background: var(--green-desc);
+      border: 1px solid var(--green);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .desc-edit textarea:focus {
+      box-shadow: 0 0 0 3px var(--green-ring);
+    }
+
+    /* ── Forms ──────────────────────────── */
+    .form-group { margin-bottom: 20px; }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 7px;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="url"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s, background-color .25s;
+      appearance: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--violet);
+      box-shadow: var(--ring);
+    }
+    input::placeholder, textarea::placeholder {
+      color: var(--muted);
+      opacity: 1;
+    }
+
+    select {
+      background-image: var(--select-arrow);
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    textarea { resize: vertical; min-height: 80px; }
+
+    /* ── Spinner ────────────────────────── */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .65s linear infinite;
+      display: inline-block;
+    }
+
+    /* ── Utility ────────────────────────── */
+    .text-muted   { color: var(--muted); }
+    .text-soft    { color: var(--text-soft); }
+    .text-accent  { color: var(--violet-ink); }
+    .text-green   { color: var(--green); }
+    .text-red     { color: var(--red); }
+    .text-mono    { font-family: var(--mono); }
+    .divider      { border: none; border-top: 1px solid var(--border-dim); margin: 24px 0; }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: none;
+      box-shadow: var(--ring);
+    }
+
+    /* ── Responsive ─────────────────────── */
+    @media (max-width: 640px) {
+      nav {
+        width: calc(100% - 24px);
+        padding: 0 8px 0 14px;
+        top: 10px;
+      }
+      .container { padding: 24px 16px 48px; }
+      .nav-brand-label .sub { display: none; }
+      
+      .nav-links a,
+      .nav-links button:not(.nav-icon-btn):not(.theme-toggle) { 
+        padding: 6px 10px; 
+        font-size: 12px; 
+      }
+      
+      .nav-links .nav-icon-btn { 
+        padding: 6px !important; 
+        margin-left: 2px; 
+      }
+      .theme-toggle { width: 30px; height: 30px; margin-right: 2px; }
+      .brand-logo { width: 30px; height: 30px; border-radius: 8px; }
+
+      .macos-dock {
+        bottom: 16px;
+        padding: 8px 10px;
+        gap: 4px;
+        border-radius: 20px;
+      }
+      .dock-item {
+        padding: 6px 12px;
+        font-size: 12px;
+        gap: 6px;
+      }
+      .dock-item:hover {
+        transform: translateY(-4px) scale(1.05);
+      }
+      .dock-item svg {
+        width: 16px;
+        height: 16px;
+      }
+      .dock-divider {
+        height: 18px;
+        margin: 0 3px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .nav-links a:not(.nav-cta) {
+        padding: 6px 8px;
+        font-size: 11px;
+      }
+      .nav-brand-label .top {
+        font-size: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    {% block extra_styles %}{% endblock %}
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a
+      class="nav-brand"
+      href="{% if current_user.is_authenticated %}{{ url_for('main.dashboard') }}{% else %}{{ url_for('auth.login') }}{% endif %}"
+    >
+      <img class="brand-logo logo-light"
+           src="{{ url_for('static', filename='images/light.png') }}"
+           alt="LECFLOW logo" />
+      <img class="brand-logo logo-dark"
+           src="{{ url_for('static', filename='images/dark.png') }}"
+           alt="LECFLOW logo" />
+      <div class="nav-brand-label">
+        <span class="top">LECFLOW</span>
+        <span class="sub">FOR IITM BS</span>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Switch to dark mode"
+        title="Toggle theme"
+      >
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+      </button>
+
+      {% if current_user.is_authenticated %}
+        <form action="{{ url_for('auth.logout') }}" method="POST" style="display:inline-flex; align-items:center;">
+          <button type="submit" class="nav-icon-btn" title="Sign out" aria-label="Sign out">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <polyline points="16 17 21 12 16 7"></polyline>
+              <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+          </button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}">Sign in</a>
+        <a href="{{ url_for('auth.register') }}" class="nav-cta">Get started</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flash-list">
+          {% for cat, msg in messages %}
+            <li class="flash-item flash-{{ cat }}">{{ msg }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </div>
+
+  {# ── macOS-style Floating Dock (Dashboard only) ──────────────────── #}
+  {% if request.endpoint == 'main.dashboard' and current_user.is_authenticated %}
+  <div class="macos-dock">
+    <a href="{{ url_for('main.resources') }}" class="dock-item" title="Resources">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+      </svg>
+      <span>Resources</span>
+    </a>
+    <div class="dock-divider"></div>
+    <a href="{{ url_for('main.add_subject') }}" class="dock-item" title="Add Subject">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="16"></line>
+        <line x1="8" y1="12" x2="16" y2="12"></line>
+      </svg>
+      <span>Add Subject</span>
+    </a>
+  </div>
+  {% endif %}
+
+  <script>
+    (function () {
+      var KEY  = 'lecflow-theme';
+      var root = document.documentElement;
+      var btn  = document.getElementById('theme-toggle');
+
+      var FAV_LIGHT = "{{ url_for('static', filename='images/light.png') }}";
+      var FAV_DARK  = "{{ url_for('static', filename='images/dark.png') }}";
+
+      function setTheme(theme, save) {
+        root.setAttribute('data-theme', theme);
+        if (save) {
+          try { localStorage.setItem(KEY, theme); } catch (e) {}
+        }
+        if (btn) {
+          btn.setAttribute('aria-label',
+            theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+        }
+        var fav = document.getElementById('favicon');
+        if (fav) fav.href = (theme === 'dark') ? FAV_DARK : FAV_LIGHT;
+      }
+
+      if (btn) {
+        setTheme(root.getAttribute('data-theme') || 'light', false);
+        btn.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          setTheme(next, true);
+        });
+      }
+
+      var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+      if (mq && mq.addEventListener) {
+        mq.addEventListener('change', function (e) {
+          var saved = null;
+          try { saved = localStorage.getItem(KEY); } catch (err) {}
+          if (!saved) setTheme(e.matches ? 'dark' : 'light', false);
+        });
+      }
+    })();
+  </script>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>
